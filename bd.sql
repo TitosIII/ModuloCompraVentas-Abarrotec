@@ -29,7 +29,9 @@ CREATE TABLE IF NOT EXISTS Proveedor(
     telefono VARCHAR(10) NOT NULL,
     sede VARCHAR(20) NOT NULL,
     email VARCHAR(30) NOT NULL,
-    PRIMARY KEY(idProveedor)
+    idAdmin INT NOT NULL
+    PRIMARY KEY(idProveedor),
+    FOREIGN KEY(idAdmin) REFERENCES Administrador(idAdmin)
 );
 
 CREATE TABLE IF NOT EXISTS Venta(

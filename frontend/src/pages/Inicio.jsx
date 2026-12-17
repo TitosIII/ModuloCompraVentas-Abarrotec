@@ -30,6 +30,30 @@ function Inicio() {
           </span>
         </Link>
       </div>
+
+      <div className="col-12 col-md-6">
+        <Link
+          to="/Proveedores"
+          className="btn btn-warning btn-lg w-100 h-100 text-start p-4 shadow-sm"
+        >
+          <span className="d-block fs-3 fw-bold">Registrar proveedor.</span>
+          <span className="d-block fs-6 fw-normal mt-2">
+            Registra un nuevo proveedor.
+          </span>
+        </Link>
+      </div>
+
+      <div className="col-12 col-md-6">
+        <Link
+          to="/productos"
+          className="btn btn-warning btn-lg w-100 h-100 text-start p-4 shadow-sm"
+        >
+          <span className="d-block fs-3 fw-bold">Registrar Producto.</span>
+          <span className="d-block fs-6 fw-normal mt-2">
+            Registra un nuevo Producto.
+          </span>
+        </Link>
+      </div>
     </nav>
   )
 }

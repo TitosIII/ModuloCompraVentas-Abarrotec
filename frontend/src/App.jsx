@@ -2,6 +2,8 @@ import { Routes, Route } from 'react-router-dom'
 import Inicio from './pages/Inicio.jsx'
 import RegistrarVenta from './pages/RegistrarVenta.jsx'
 import RegistrarCompra from './pages/RegistrarCompra.jsx'
+import Proveedores from './pages/Proveedores.jsx'
+import RegistrarProducto from './pages/RegistrarProducto.jsx'
 import NoEncontrada from './pages/NoEncontrada.jsx'
 
 function App() {
@@ -16,6 +18,8 @@ function App() {
         <Route path="/" element={<Inicio />} />
         <Route path="/venta" element={<RegistrarVenta />} />
         <Route path="/compra" element={<RegistrarCompra />} />
+        <Route path="/proveedores" element={<Proveedores />} />
+        <Route path="/productos" element={<RegistrarProducto />} />
         <Route path="*" element={<NoEncontrada />} />
       </Routes>
     </main>

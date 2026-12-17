@@ -9,6 +9,9 @@ import {
   registerPurchase,
   registerPurchasePayment,
   registerProduct,
+  getSuppliersByAdmin,
+  registerSupplier,
+  getProductsBySupplier,
 } from "../controllers/controller.js";
 
 const router = Router();
@@ -29,5 +32,10 @@ router.post("/compras/:idCompra/pagos", registerPurchasePayment);
 // Products
 router.post("/productos", registerProduct);
 router.post("/productos", upload.single("imagen"), registerProduct);
+
+//Supliers
+router.get("/admin/:idAdmin/proveedores", getSuppliersByAdmin);
+router.post("/proveedores", registerSupplier);
+router.get("/proveedores/:idProveedor/productos", getProductsBySupplier);
 
 export default router;
