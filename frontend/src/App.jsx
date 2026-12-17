@@ -3,6 +3,8 @@ import Inicio from './pages/Inicio.jsx'
 import RegistrarVenta from './pages/RegistrarVenta.jsx'
 import RegistrarCompra from './pages/RegistrarCompra.jsx'
 import Proveedores from './pages/Proveedores.jsx'
+import Ventas from './pages/Ventas.jsx'
+import Compras from './pages/Compras.jsx'
 import RegistrarProducto from './pages/RegistrarProducto.jsx'
 import NoEncontrada from './pages/NoEncontrada.jsx'
 
@@ -18,6 +20,8 @@ function App() {
         <Route path="/" element={<Inicio />} />
         <Route path="/venta" element={<RegistrarVenta />} />
         <Route path="/compra" element={<RegistrarCompra />} />
+        <Route path="/ventas" element={<Ventas />} />
+        <Route path="/compras" element={<Compras />} />
         <Route path="/proveedores" element={<Proveedores />} />
         <Route path="/productos" element={<RegistrarProducto />} />
         <Route path="*" element={<NoEncontrada />} />

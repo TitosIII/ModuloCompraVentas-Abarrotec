@@ -44,14 +44,14 @@ function validateItems(items) {
 
 /* ------------------------------ QUERIES ------------------------------ */
 
-// Products attached to an administrator (those bought by him)
+// Products from the administrator's suppliers
 export const getProductsByAdmin = handle(async (req, res) => {
   const [rows] = await db.query(
-    `SELECT DISTINCT p.*
+    `SELECT p.*, pr.empresa
        FROM Producto p
-       JOIN CompraProducto cp ON cp.idProducto = p.idProducto
-       JOIN Compra c ON c.idCompra = cp.idCompra
-      WHERE c.idAdmin = ?`,
+       JOIN Proveedor pr ON pr.idProveedor = p.idProveedor
+      WHERE pr.idAdmin = ?
+      ORDER BY p.productName`,
     [req.params.idAdmin]
   );
   res.json(rows);

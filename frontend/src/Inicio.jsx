@@ -54,6 +54,30 @@ function Inicio() {
           </span>
         </Link>
       </div>
+
+      <div className="col-12 col-md-6">
+        <Link
+          to="/ventas"
+          className="btn btn-outline-success btn-lg w-100 h-100 text-start p-4"
+        >
+          <span className="d-block fs-3 fw-bold">Ventas</span>
+          <span className="d-block fs-6 fw-normal mt-2">
+            Consulta tus ventas y registra su pago.
+          </span>
+        </Link>
+      </div>
+
+      <div className="col-12 col-md-6">
+        <Link
+          to="/compras"
+          className="btn btn-outline-warning btn-lg w-100 h-100 text-start p-4"
+        >
+          <span className="d-block fs-3 fw-bold">Compras</span>
+          <span className="d-block fs-6 fw-normal mt-2">
+            Consulta tus compras y registra su pago.
+          </span>
+        </Link>
+      </div>
     </nav>
   )
 }

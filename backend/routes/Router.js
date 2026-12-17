@@ -30,7 +30,6 @@ router.post("/compras", registerPurchase);
 router.post("/compras/:idCompra/pagos", registerPurchasePayment);
 
 // Products
-router.post("/productos", registerProduct);
 router.post("/productos", upload.single("imagen"), registerProduct);
 
 //Supliers
