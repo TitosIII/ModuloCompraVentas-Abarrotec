@@ -1,4 +1,4 @@
-import { db } from "./db.js";
+import { db } from "../db.js";
 
 const ESTADO_PENDIENTE = "Pendiente";
 const ESTADO_PAGADA = "Pagada";
@@ -239,7 +239,13 @@ export const registerPurchasePayment = handle(async (req, res) => {
 
 // body: { productName, price_provideer, price_consumer, existencias, minimo?, idProveedor }
 export const registerProduct = handle(async (req, res) => {
-  const { productName, price_provideer, price_consumer, existencias, minimo = null, idProveedor } = req.body;
+  const { productName } = req.body;
+  const price_provideer = Number(req.body.price_provideer);
+  const price_consumer = Number(req.body.price_consumer);
+  const existencias = Number(req.body.existencias);
+  const idProveedor = Number(req.body.idProveedor);
+  const minimo = req.body.minimo ? Number(req.body.minimo) : null;
+  const imagen = req.file ? req.file.filename : null;
 
   if (!productName || productName.length > 15)
     throw httpError(400, "productName is required (max 15 characters)");
@@ -251,12 +257,13 @@ export const registerProduct = handle(async (req, res) => {
 
   const [[supplier]] = await db.query("SELECT idProveedor FROM Proveedor WHERE idProveedor = ?", [idProveedor]);
   if (!supplier) throw httpError(404, "Supplier not found");
-
+  
   const [result] = await db.query(
-    `INSERT INTO Producto (productName, price_provideer, price_consumer, existencias, minimo, idProveedor)
-     VALUES (?, ?, ?, ?, ?, ?)`,
-    [productName, price_provideer, price_consumer, existencias, minimo, idProveedor]
+    `INSERT INTO Producto (productName, price_provideer, price_consumer, existencias, minimo, idProveedor, imagen)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    [productName, price_provideer, price_consumer, existencias, minimo, idProveedor, imagen]
   );
 
-  res.status(201).json({ idProducto: result.insertId, productName });
+  res.status(201).json({ idProducto: result.insertId, productName, imagen });
+
 });

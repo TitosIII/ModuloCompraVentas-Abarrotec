@@ -51,6 +51,7 @@ CREATE TABLE IF NOT EXISTS Producto(
     price_consumer FLOAT NOT NULL,
     existencias INT NOT NULL,
     minimo INT,
+    imagen VARCHAR(255) NULL,
     idProveedor INT NOT NULL,
     PRIMARY KEY(idProducto),
     FOREIGN KEY(idProveedor) REFERENCES Proveedor(idProveedor)
@@ -70,8 +71,7 @@ CREATE TABLE IF NOT EXISTS PagoVenta(
     idUsuario INT NOT NULL,
     idVenta INT NOT NULL,
     PRIMARY KEY(idPagoVenta),
-    FOREIGN KEY(idUsuario) REFERENCES Usuario(idUsuario),
-    FOREIGN KEY(idCliente) REFERENCES Cliente(idCliente)
+    FOREIGN KEY(idUsuario) REFERENCES Usuario(idUsuario)
 );
 
 CREATE TABLE IF NOT EXISTS Compra(
@@ -100,6 +100,6 @@ CREATE TABLE IF NOT EXISTS PagoCompra(
     idUsuario INT NOT NULL,
     idCompra INT NOT NULL,
     PRIMARY KEY(idPagoCompra),
-    FOREIGN KEY(idUsuario) REFERENCES Usuario(idUsuario)
+    FOREIGN KEY(idUsuario) REFERENCES Usuario(idUsuario),
     FOREIGN KEY(idCompra) REFERENCES Compra(idCompra)
 );
