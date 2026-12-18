@@ -126,94 +126,54 @@ export async function obtenerDatosReporte(idAdmin, filtros) {
 
 /* -------------------------------- HTML -------------------------------- */
 
-function tabla(filas, columnas) {
-  if (filas.length === 0)
-    return '<p class="vacio">No hay ventas en este periodo.</p>';
-  const encabezado = columnas.map((c) => `<th class="${c.clase ?? ""}">${c.titulo}</th>`).join("");
-  const cuerpo = filas
-    .map(
-      (f, i) =>
-        `<tr><td>${i + 1}</td>${columnas
-          .map((c) => `<td class="${c.clase ?? ""}">${c.valor(f)}</td>`)
-          .join("")}</tr>`
-    )
-    .join("");
-  return `<table><thead><tr><th>#</th>${encabezado}</tr></thead><tbody>${cuerpo}</tbody></table>`;
+function tabla(titulo, encabezados, filas) {
+  const cabecera = `<tr>${encabezados.map((h) => `<th>${h}</th>`).join("")}</tr>`;
+  const cuerpo = filas.length
+    ? filas.map((f) => `<tr>${f.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")
+    : `<tr><td colspan="${encabezados.length}">Sin datos</td></tr>`;
+  return `<table><caption>${titulo}</caption>${cabecera}${cuerpo}</table>`;
 }
 
 export function construirHtml(datos, { desde, hasta, soloPagadas }) {
   const periodo =
-    desde || hasta
-      ? `${desde ?? "inicio"} a ${hasta ?? "hoy"}`
-      : "Todo el historial";
-  const base = soloPagadas ? "Solo ventas y compras pagadas" : "Ventas y compras pendientes y pagadas";
-  const generado = new Date().toLocaleString("es-MX");
-  const claseGanancia = datos.gananciaTotal >= 0 ? "positivo" : "negativo";
+    desde || hasta ? `${desde ?? "inicio"} a ${hasta ?? "hoy"}` : "Todo el historial";
 
-  const colUnidades = { titulo: "Unidades", clase: "num", valor: (p) => p.unidades };
-  const colGanancia = { titulo: "Ganancia", clase: "num", valor: (p) => dinero(p.ganancia) };
-  const colNombre = { titulo: "Producto", valor: (p) => escapar(p.productName) };
+  const resumen = tabla(
+    `Resumen (${escapar(periodo)}${soloPagadas ? ", solo pagadas" : ""})`,
+    ["Concepto", "Monto"],
+    [
+      ["Ventas totales", dinero(datos.ventasTotales)],
+      ["Gastos totales", dinero(datos.gastosTotales)],
+      ["Ganancia total", dinero(datos.gananciaTotal)],
+    ]
+  );
+
+  const vendidos = tabla(
+    "5 productos más vendidos",
+    ["#", "Producto", "Unidades", "Ganancia"],
+    datos.masVendidos.map((p, i) => [i + 1, escapar(p.productName), p.unidades, dinero(p.ganancia)])
+  );
+
+  const rentables = tabla(
+    "5 productos con más ganancia",
+    ["#", "Producto", "Ganancia", "Unidades"],
+    datos.masRentables.map((p, i) => [i + 1, escapar(p.productName), dinero(p.ganancia), p.unidades])
+  );
 
   return `<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <style>
-  * { box-sizing: border-box; }
-  body { font-family: Arial, Helvetica, sans-serif; color: #14302b; font-size: 12px; margin: 0; }
-  h1 { font-size: 26px; margin: 0; }
-  h2 { font-size: 15px; margin: 28px 0 8px; }
-  .sub { color: #4a625d; margin: 4px 0 0; }
-  .resumen { display: flex; gap: 12px; margin-top: 22px; }
-  .caja { flex: 1; border: 1px solid #cfd9d5; border-radius: 8px; padding: 14px; background: #f4f8f6; }
-  .caja .etiqueta { font-size: 11px; color: #4a625d; text-transform: uppercase; letter-spacing: .04em; }
-  .caja .valor { font-size: 20px; font-weight: bold; margin-top: 6px; }
-  .caja .detalle { font-size: 11px; color: #4a625d; margin-top: 2px; }
-  .positivo { color: #0e6b5b; }
-  .negativo { color: #b3261e; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { padding: 7px 8px; border-bottom: 1px solid #dfe7e3; text-align: left; }
-  th { background: #14302b; color: #fff; font-size: 11px; }
-  .num { text-align: right; }
-  .vacio { color: #4a625d; font-style: italic; }
-  .pie { margin-top: 30px; font-size: 10px; color: #4a625d; border-top: 1px solid #dfe7e3; padding-top: 8px; }
-  table, .caja { page-break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+  th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; }
+  caption { text-align: left; font-weight: bold; padding-bottom: 4px; }
 </style>
 </head>
 <body>
-  <h1>Abarrotec — Reporte de ventas</h1>
-  <p class="sub">Administrador: ${escapar(datos.administrador)} · Periodo: ${escapar(periodo)}</p>
-  <p class="sub">${escapar(base)}</p>
-
-  <div class="resumen">
-    <div class="caja">
-      <div class="etiqueta">Ventas totales</div>
-      <div class="valor">${dinero(datos.ventasTotales)}</div>
-      <div class="detalle">${datos.cantidadVentas} ventas</div>
-    </div>
-    <div class="caja">
-      <div class="etiqueta">Gastos totales</div>
-      <div class="valor">${dinero(datos.gastosTotales)}</div>
-      <div class="detalle">${datos.cantidadCompras} compras</div>
-    </div>
-    <div class="caja">
-      <div class="etiqueta">Ganancia total</div>
-      <div class="valor ${claseGanancia}">${dinero(datos.gananciaTotal)}</div>
-      <div class="detalle">Ventas − gastos</div>
-    </div>
-  </div>
-
-  <h2>Los 5 productos más vendidos</h2>
-  ${tabla(datos.masVendidos, [colNombre, colUnidades, colGanancia])}
-
-  <h2>Los 5 productos que generan más ganancias</h2>
-  ${tabla(datos.masRentables, [colNombre, colGanancia, colUnidades])}
-
-  <p class="pie">
-    La ganancia por producto es unidades vendidas × (precio al público − precio del proveedor),
-    con los precios actuales. La ganancia total es ventas totales menos gastos totales (compras).
-    Generado el ${escapar(generado)}.
-  </p>
+${resumen}
+${vendidos}
+${rentables}
 </body>
 </html>`;
 }

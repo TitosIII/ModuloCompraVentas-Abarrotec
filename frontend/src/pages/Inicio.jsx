@@ -94,15 +94,12 @@ function Inicio() {
       <div className="col-12">
         <button
           type="button"
-          className="btn btn-dark btn-lg w-100 text-start p-4"
+          className="btn btn-warning btn-lg w-100 h-100 text-start p-4 shadow-sm"
           onClick={descargarReporte}
           disabled={descargando}
         >
           <span className="d-block fs-3 fw-bold">
             {descargando ? 'Generando reporte…' : 'Descargar reporte'}
-          </span>
-          <span className="d-block fs-6 fw-normal mt-2">
-            PDF con productos más vendidos, ganancias, ventas y gastos totales.
           </span>
         </button>
         {error && (
