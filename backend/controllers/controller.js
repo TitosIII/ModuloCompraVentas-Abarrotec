@@ -3,7 +3,6 @@ import { db } from "../db.js";
 const ESTADO_PENDIENTE = "Pendiente";
 const ESTADO_PAGADA = "Pagada";
 
-// Wraps async handlers so errors return a 500 instead of crashing
 const handle = (fn) => async (req, res) => {
   try {
     await fn(req, res);
@@ -17,7 +16,6 @@ const handle = (fn) => async (req, res) => {
 const httpError = (status, message) =>
   Object.assign(new Error(message), { status });
 
-// Runs fn(connection) inside a transaction
 async function withTransaction(fn) {
   const conn = await db.getConnection();
   try {
@@ -57,7 +55,6 @@ export const getProductsByAdmin = handle(async (req, res) => {
   res.json(rows);
 });
 
-// Sales made by the administrator and by his employees
 export const getSalesByAdmin = handle(async (req, res) => {
   const [sales] = await db.query(
     `SELECT v.*, u.userName AS vendedor
@@ -71,7 +68,6 @@ export const getSalesByAdmin = handle(async (req, res) => {
   res.json(sales);
 });
 
-// Purchases made by the administrator
 export const getPurchasesByAdmin = handle(async (req, res) => {
   const [rows] = await db.query(
     `SELECT c.*, pr.empresa
@@ -84,7 +80,7 @@ export const getPurchasesByAdmin = handle(async (req, res) => {
   res.json(rows);
 });
 
-/* ------------------------------ SALES ------------------------------ */
+/* ------------------------------ Ventas ------------------------------ */
 
 // body: { idUsuario, direccion?, fecha_entrega?, items: [{ idProducto, cantidad }] }
 export const registerSale = handle(async (req, res) => {
@@ -132,7 +128,7 @@ export const registerSale = handle(async (req, res) => {
   res.status(201).json(result);
 });
 
-// body: { idUsuario }  (user registering the payment)
+// body: { idUsuario }
 export const registerSalePayment = handle(async (req, res) => {
   const { idVenta } = req.params;
   const { idUsuario } = req.body;
@@ -158,7 +154,7 @@ export const registerSalePayment = handle(async (req, res) => {
   res.status(201).json(result);
 });
 
-/* ---------------------------- PURCHASES ---------------------------- */
+/* ---------------------------- Compras ---------------------------- */
 
 // body: { idAdmin, idProveedor, items: [{ idProducto, cantidad }] }
 // Stock is increased when the purchase is registered.
@@ -185,7 +181,6 @@ export const registerPurchase = handle(async (req, res) => {
       lines.push([idProducto, cantidad]);
     }
 
-    // NOTE: the column is spelled "exporte" in bd.sql
     const [purchase] = await conn.query(
       `INSERT INTO Compra (exporte, fecha, estado, idAdmin, idProveedor)
        VALUES (?, CURDATE(), ?, ?, ?)`,
@@ -235,7 +230,7 @@ export const registerPurchasePayment = handle(async (req, res) => {
   res.status(201).json(result);
 });
 
-/* ----------------------------- PRODUCTS ----------------------------- */
+/* ----------------------------- Productos ----------------------------- */
 
 // body: { productName, price_provideer, price_consumer, existencias, minimo?, idProveedor }
 // Productos de un proveedor
@@ -247,7 +242,6 @@ export const getProductsBySupplier = handle(async (req, res) => {
   res.json(rows);
 });
 
-// multipart/form-data: todos los campos llegan como texto
 // fields: idAdmin, idProveedor, productName, price_provideer, price_consumer,
 //         existencias, minimo?, imagen? (archivo)
 export const registerProduct = handle(async (req, res) => {
@@ -287,7 +281,7 @@ export const registerProduct = handle(async (req, res) => {
   res.status(201).json({ idProducto: result.insertId, productName, imagen });
 });
 
-/* ---------------------------- SUPPLIERS ---------------------------- */
+/* ---------------------------- Proveedores ---------------------------- */
 
 // Suppliers attached to an administrator
 export const getSuppliersByAdmin = handle(async (req, res) => {
