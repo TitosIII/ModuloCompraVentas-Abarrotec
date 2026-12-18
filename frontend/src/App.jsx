@@ -11,9 +11,8 @@ import NoEncontrada from './pages/NoEncontrada.jsx'
 function App() {
   return (
     <main className="container min-vh-100 d-flex flex-column justify-content-center align-items-center py-5">
-      <header className="text-center mb-5">
+      <header className="mb-5">
         <h1 className="display-3 fw-bold mb-1">Abarrotec</h1>
-        <p className="lead text-secondary mb-0">Módulo de compras y ventas</p>
       </header>
 
       <Routes>

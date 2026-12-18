@@ -13,6 +13,8 @@ import {
   registerSupplier,
   getProductsBySupplier,
 } from "../controllers/controller.js";
+import { generateReport } from "../controllers/reportController.js";
+
 
 const router = Router();
 
@@ -36,5 +38,8 @@ router.post("/productos", upload.single("imagen"), registerProduct);
 router.get("/admin/:idAdmin/proveedores", getSuppliersByAdmin);
 router.post("/proveedores", registerSupplier);
 router.get("/proveedores/:idProveedor/productos", getProductsBySupplier);
+
+//Archivo PDF
+router.get("/admin/:idAdmin/reporte", generateReport);
 
 export default router;
